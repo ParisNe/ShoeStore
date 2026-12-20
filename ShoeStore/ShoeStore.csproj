@@ -266,6 +266,11 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\m1503\Downloads\ShoeStore_Full\WSUniversalLib\WSUniversalLib.csproj">
+      <Project>{54591ec3-daa0-e8d4-e8fb-746c13a9eb55}</Project>
+      <Name>WSUniversalLib</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
