@@ -10,6 +10,74 @@ namespace ShoeStore.Pages
 {
     public partial class CatalogPage : Page
     {
+        private void Add_Click(object sender, RoutedEventArgs e)
+        {
+            EditProduct(0);
+        }
+
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            EditProduct(((Card)((Button)sender).DataContext).ProductID);
+        }
+
+        private void EditProduct(int id)
+        {
+            if (!Store.Admin)
+                return;
+            Store.Try(() =>
+            {
+                var editor = new ProductWindow(id) { Owner = Window.GetWindow(this) };
+                if (editor.ShowDialog() == true)
+                    LoadProducts();
+            });
+        }
+
+        private void Orders_Click(object sender, RoutedEventArgs e)
+        {
+            if (!Store.Staff)
+                return;
+            Store.Try(() =>
+            {
+                var orders = new OrdersWindow { Owner = Window.GetWindow(this) };
+                orders.ShowDialog();
+            });
+        }
+
+        private void Calculate_Click(object sender, RoutedEventArgs e)
+        {
+            if (!Store.Staff)
+                return;
+            var card = (Card)((Button)sender).DataContext;
+            var count = new TextBox { Text = "1", Padding = new Thickness(6) };
+            var result = new TextBlock { Margin = new Thickness(0, 12, 0, 0) };
+            var button = new Button { Content = "Рассчитать", Margin = new Thickness(0, 12, 0, 0) };
+            button.Click += (s, args) =>
+            {
+                int value;
+                int quantity = -1;
+                if (int.TryParse(count.Text, out value))
+                    quantity = new WSUniversalLib.Calculation().GetQuantityForOrder(card.CategoryID,
+                        card.SupplierID, value, (float)card.Price, card.Discount);
+                result.Text = quantity < 0 ? "Проверьте количество, цену и справочники." : "Объём закупки, усл. ед. — " + quantity;
+            };
+            var panel = new StackPanel { Margin = new Thickness(20) };
+            panel.Children.Add(new TextBlock { Text = "Количество товара " + card.Article, Margin = new Thickness(0, 0, 0, 8) });
+            panel.Children.Add(count);
+            panel.Children.Add(button);
+            panel.Children.Add(result);
+            var dialog = new Window
+            {
+                Title = "Расчёт закупки",
+                Owner = Window.GetWindow(this),
+                Width = 430,
+                SizeToContent = SizeToContent.Height,
+                Content = panel,
+                FontFamily = new FontFamily("Times New Roman"),
+                FontSize = 17,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            };
+            dialog.ShowDialog();
+        }
         private List<Card> products;
         private readonly bool staff;
 
@@ -22,13 +90,15 @@ namespace ShoeStore.Pages
             staff = role == "Администратор" || role == "Менеджер";
             Tools.Visibility = staff ? Visibility.Visible : Visibility.Collapsed;
             SortBox.SelectedIndex = 0;
+            AddButton.Visibility = Store.Admin ? Visibility.Visible : Visibility.Collapsed;
+            OrdersButton.Visibility = Tools.Visibility;
             LoadProducts();
         }
 
         private void LoadProducts()
         {
             // Суммируем размеры одного артикула, чтобы товар не повторялся в каталоге.
-            const string sql = @"SELECT p.ProductID, p.Article, t.TypeName, c.CategoryName,
+            const string sql = @"SELECT p.ProductID, p.CategoryID, p.SupplierID, p.Article, t.TypeName, c.CategoryName,
                 m.ManufacturerName, s.SupplierName, p.Price, p.Discount, p.Unit,
                 p.Description, p.Photo, p.SizeRange, COALESCE(q.Stock, 0) AS Stock
                 FROM dbo.Product p
@@ -104,12 +174,17 @@ namespace ShoeStore.Pages
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
+            Store.Role = null;
             var window = (MainWindow)Window.GetWindow(this);
             window.ShowPage(new LoginPage());
         }
 
         public sealed class Card
         {
+            public Visibility AdminVisibility => Store.Admin ? Visibility.Visible : Visibility.Collapsed;
+            public Visibility StaffVisibility => Store.Staff ? Visibility.Visible : Visibility.Collapsed;
+            public int CategoryID { get; set; }
+            public int SupplierID { get; set; }
             public int ProductID { get; set; }
             public string Article { get; set; }
             public string TypeName { get; set; }

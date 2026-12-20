@@ -56,6 +56,7 @@ namespace ShoeStore.Pages
 
         private void OpenCatalog(string fullName, string role)
         {
+            Store.Role = role;
             var window = (MainWindow)Window.GetWindow(this);
             window.ShowPage(new CatalogPage(fullName, role));
         }
