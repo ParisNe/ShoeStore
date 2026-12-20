@@ -267,8 +267,8 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="C:\Users\m1503\Downloads\ShoeStore_Full\WSUniversalLib\WSUniversalLib.csproj">
-      <Project>{54591ec3-daa0-e8d4-e8fb-746c13a9eb55}</Project>
+    <ProjectReference Include="..\WSUniversalLib\WSUniversalLib.csproj">
+      <Project>{16484fe7-7146-49f4-950d-83d1d1848a73}</Project>
       <Name>WSUniversalLib</Name>
     </ProjectReference>
   </ItemGroup>
