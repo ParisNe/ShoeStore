@@ -1,0 +1,47 @@
+﻿<Window x:Class="ShoeStore.Pages.OrdersWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Заказы" Width="870" Height="630"
+ MinWidth="650" MinHeight="410" WindowStartupLocation="CenterOwner" FontFamily="Times New Roman" FontSize="17">
+ <DockPanel>
+  <DockPanel DockPanel.Dock="Top" Background="#7FFF00">
+   <Button Content="Назад" IsCancel="True" Margin="16,12" Background="White"/>
+   <Button x:Name="Add" DockPanel.Dock="Right" Content="Добавить заказ" Click="Add_Click" Margin="16,12"/>
+   <TextBlock Text="Заказы" FontWeight="Bold" FontSize="24" VerticalAlignment="Center"/>
+  </DockPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel Margin="16">
+    <TextBlock x:Name="Summary" Margin="0,0,0,12"/>
+    <ItemsControl x:Name="OrderList">
+     <ItemsControl.ItemTemplate>
+      <DataTemplate>
+       <Button Click="Open_Click" Background="White" Margin="0,0,0,12" Padding="0" HorizontalContentAlignment="Stretch">
+        <Button.Template>
+         <ControlTemplate TargetType="Button">
+          <Border BorderBrush="#9FB6A8" BorderThickness="1" CornerRadius="7" Padding="14" Background="White">
+           <ContentPresenter/>
+          </Border>
+         </ControlTemplate>
+        </Button.Template>
+        <Grid>
+         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="155"/></Grid.ColumnDefinitions>
+         <StackPanel Margin="0,0,12,0">
+          <TextBlock Text="{Binding Heading}" FontWeight="Bold" FontSize="19"/>
+          <TextBlock Text="{Binding Articles}" TextWrapping="Wrap" Margin="0,4"/>
+          <TextBlock Text="{Binding Address}" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding FullName, StringFormat='Получатель: {0}'}"/>
+          <TextBlock Text="{Binding OrderDate, StringFormat='Дата заказа: {0:dd.MM.yyyy}'}"/>
+         </StackPanel>
+         <Border Grid.Column="1" BorderBrush="#9FB6A8" BorderThickness="1,0,0,0">
+          <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+           <TextBlock Text="Дата выдачи"/>
+           <TextBlock Text="{Binding DeliveryDate, StringFormat='{}{0:dd.MM.yyyy}'}" FontWeight="Bold"/>
+          </StackPanel>
+         </Border>
+        </Grid>
+       </Button>
+      </DataTemplate>
+     </ItemsControl.ItemTemplate>
+    </ItemsControl>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

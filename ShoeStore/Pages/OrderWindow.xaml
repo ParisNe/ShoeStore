@@ -1,0 +1,53 @@
+﻿<Window x:Class="ShoeStore.Pages.OrderWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="760" Height="680" MinWidth="610" MinHeight="440"
+ WindowStartupLocation="CenterOwner" FontFamily="Times New Roman" FontSize="17" Language="ru-RU">
+ <DockPanel>
+  <TextBlock DockPanel.Dock="Top" Padding="18,12" Background="#7FFF00" FontWeight="Bold" FontSize="23"
+   Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"/>
+  <DockPanel DockPanel.Dock="Bottom" Margin="18,12">
+   <Button x:Name="Remove" Content="Удалить заказ" Background="MistyRose" Click="Delete_Click"/>
+   <Button Content="Сохранить" DockPanel.Dock="Right" Click="Save_Click"/>
+   <Button Content="Назад" IsCancel="True" Background="White" HorizontalAlignment="Right" Margin="10,0"/>
+  </DockPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel Margin="18,10">
+    <TextBlock Text="Получатель"/>
+    <ComboBox x:Name="Clients" Padding="6" Margin="0,4,0,10"/>
+    <TextBlock Text="Адрес пункта выдачи"/>
+    <ComboBox x:Name="Points" Padding="6" Margin="0,4,0,10"/>
+    <UniformGrid Columns="2">
+     <StackPanel Margin="0,0,8,10">
+      <TextBlock Text="Статус заказа"/><ComboBox x:Name="Statuses" Padding="6"/>
+     </StackPanel>
+     <StackPanel Margin="8,0,0,10">
+      <TextBlock Text="Код получения"/><TextBox x:Name="Code" Padding="6" MaxLength="20"/>
+     </StackPanel>
+     <StackPanel Margin="0,0,8,10">
+      <TextBlock Text="Дата заказа"/><DatePicker x:Name="Ordered"/>
+     </StackPanel>
+     <StackPanel Margin="8,0,0,10">
+      <TextBlock Text="Дата выдачи"/><DatePicker x:Name="Delivery"/>
+     </StackPanel>
+    </UniformGrid>
+    <TextBlock Text="Артикул и количество" FontWeight="Bold" Margin="0,4"/>
+    <DockPanel Margin="0,0,0,10">
+     <Button Content="Добавить" DockPanel.Dock="Right" Click="Add_Click"/>
+     <TextBox x:Name="Quantity" Text="1" Width="62" Margin="8,0" Padding="5" DockPanel.Dock="Right" VerticalContentAlignment="Center"/>
+     <ComboBox x:Name="Products" IsTextSearchEnabled="True" VerticalContentAlignment="Center"/>
+    </DockPanel>
+    <DataGrid x:Name="Lines" Height="165" CanUserAddRows="False" CanUserDeleteRows="True" AutoGenerateColumns="False" RowHeight="32">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" IsReadOnly="True" Width="*"/>
+      <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="150"/>
+      <DataGridTemplateColumn Width="110">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate><Button Content="Убрать" Padding="10,2" Background="White" Click="RemoveLine_Click"/></DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+     </DataGrid.Columns>
+    </DataGrid>
+    <TextBlock Text="Для изменения количества дважды нажмите на ячейку." Margin="0,6"/>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
